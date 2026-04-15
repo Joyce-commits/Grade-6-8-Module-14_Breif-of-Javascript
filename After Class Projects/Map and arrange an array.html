@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>JavaScript Array Mapping & Sorting</h2>
+
+    <p><strong>Mapped Array:</strong> <span id="mapped"></span></p>
+    <p><strong>Ascending Order:</strong> <span id="asc"></span></p>
+    <p><strong>Descending Order:</strong> <span id="desc"></span></p>
+
+    <script>
+        // 1. Create initial array
+        const originalArray = [10, 5, 8, 1, 7];
+        const multiplier = 2;
+
+        // 2. Map the array (multiply each element by 2)
+        const mappedArray = originalArray.map(num => num * multiplier);
+        document.getElementById("mapped").innerHTML = mappedArray.join(", ");
+
+        // 3. Sort in Ascending Order
+        const ascending = [...mappedArray].sort((a, b) => a - b);
+        document.getElementById("asc").innerHTML = ascending.join(", ");
+
+        // 4. Sort in Descending Order
+        const descending = [...mappedArray].sort((a, b) => b - a);
+        document.getElementById("desc").innerHTML = descending.join(", ");
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>JavaScript Class Inheritance</h2>
+    <div id="displayArea"></div>
+
+    <script>
+        // 1. Parent class with a static method
+        class Device {
+            constructor(brand) {
+                this.brandName = brand;
+            }
+
+            // Static method (belongs to the class, not instances)
+            static welcome() {
+                return "Welcome to the Device Manager!";
+            }
+        }
+
+        // 2. Child class inheriting from Device
+        class Smartphone extends Device {
+            constructor(brand, model) {
+                // Use super() to call the parent constructor
+                super(brand);
+                this.modelName = model;
+            }
+
+            // Instance method to format properties for HTML
+            getDetails() {
+                return `Brand: ${this.brandName}, Model: ${this.modelName}`;
+            }
+        }
+
+        // 3. Accessing methods and displaying in HTML
+        const myPhone = new Smartphone("Apple", "iPhone 15");
+
+        // Display static method result and instance details
+        document.getElementById("displayArea").innerHTML = `
+      <p><strong>Static Method:</strong> ${Device.welcome()}</p>
+      <p><strong>Instance Properties:</strong> ${myPhone.getDetails()}</p>
+    `;
+    </script>
+</body>
+
+</html>

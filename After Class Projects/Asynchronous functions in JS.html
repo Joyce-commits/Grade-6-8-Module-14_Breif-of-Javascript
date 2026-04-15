@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Async/Await Example</h2>
+    <button onclick="displayUserData()">Get User Name</button>
+    <p id="output">Click the button to load data...</p>
+
+    <script>
+        async function fetchUser() {
+                const response = await fetch('https://typicode.com');
+                if (!response.ok) throw new Error("Failed to fetch user");
+                return await response.json(); // Returns the user object
+            }
+
+            // 2. Dependent function
+            async function displayUserData() {
+                const outputElement = document.getElementById('output');
+                outputElement.textContent = "Loading...";
+
+                try {
+                    // 3. Pause execution until fetchUser() resolves
+                    const user = await fetchUser();
+
+                    // Dependent logic: This line only runs after 'user' is received
+                    outputElement.textContent = `User Name: ${user.name}`;
+                } catch (error) {
+                    // Handle errors like network issues
+                    outputElement.textContent = `Error: ${error.message}`;
+                    console.error("Fetch error:", error);
+                }
+            }
+    </script>
+    
+</body>
+</html>

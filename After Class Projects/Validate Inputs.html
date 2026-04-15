@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form (18+ Only)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Login (18+)</h2>
+
+        <input type="text" id="name" placeholder="Enter your name">
+        <input type="number" id="age" placeholder="Enter your age">
+
+        <button onclick="validateForm()">Login</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let age = document.getElementById("age").value;
+            let message = document.getElementById("message");
+
+            message.innerHTML = "";
+            message.className = "";
+
+            // Name validation
+            if (name === "") {
+                message.innerHTML = "Name cannot be empty.";
+                message.className = "error";
+                return;
+            }
+
+            // Age validation
+            if (age === "" || isNaN(age)) {
+                message.innerHTML = "Please enter a valid age.";
+                message.className = "error";
+                return;
+            }
+
+            if (age < 18) {
+                message.innerHTML = "Access denied. You must be at least 18 years old.";
+                message.className = "error";
+                return;
+            }
+
+            // Success
+            message.innerHTML = "Login successful! Welcome, " + name + ".";
+            message.className = "success";
+        }
+    </script>
+
+</body>
+
+</html>
